@@ -1,0 +1,6 @@
+{
+  "name": "Mi Presupuesto Mensual",
+  "description": "Dashboard financiero personal en pesos colombianos (COP) para visualizar tu presupuesto mensual, total gastado, saldo disponible, evolución diaria y últimos movimientos.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

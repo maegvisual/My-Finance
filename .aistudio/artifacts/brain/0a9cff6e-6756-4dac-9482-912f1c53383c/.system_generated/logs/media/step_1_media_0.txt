@@ -1,0 +1,75 @@
+Diseña la pantalla principal (Dashboard) de una aplicación llamada "Mi Presupuesto Mensual", cuyo propósito es ayudar a las personas a controlar sus gastos y visualizar cuánto dinero les queda disponible durante el mes.
+La aplicación funciona mediante una regla sencilla:
+Saldo disponible = Presupuesto mensual − Gastos registrados
+🎯 Objetivo
+Crear una interfaz moderna, intuitiva y visualmente atractiva que permita al usuario comprender rápidamente su situación financiera mensual.
+📊 La pantalla debe incluir
+1. Resumen financiero del mes
+Mostrar de forma destacada:
+* Presupuesto mensual.
+* Total gastado.
+* Saldo disponible.
+* Indicador visual de progreso (porcentaje gastado vs. porcentaje disponible).
+2. Gráfico de gastos diarios
+Incluir una visualización que permita observar el comportamiento de los gastos a lo largo del mes.
+Puede utilizar:
+* Gráfico de barras.
+* Gráfico de líneas.
+* Otra representación visual adecuada.
+3. Últimos movimientos
+Mostrar los 5 gastos más recientes, incluyendo:
+* Monto.
+* Categoría.
+* Fecha.
+🇨🇴 Contexto monetario
+Toda la información financiera debe mostrarse en pesos colombianos (COP).
+Utiliza datos ficticios pero realistas para una persona en Colombia.
+Ejemplos de categorías:
+🍔 Alimentación
+🚌 Transporte
+💡 Servicios públicos
+👕 Ropa y compras personales
+🎬 Entretenimiento y ocio
+Ejemplos de valores:
+* Presupuesto mensual: entre $1.500.000 y $5.000.000 COP.
+* Gastos diarios: entre $5.000 y $200.000 COP.
+Formato de moneda:
+* $2.500.000 COP
+* $125.000 COP
+* $38.500 COP
+🚫 La pantalla NO debe incluir
+* Botón "Registrar Gasto".
+* Tarjetas de crédito o débito.
+* Cuentas bancarias.
+* Información de bancos reales.
+* Ingresos adicionales.
+* Transferencias.
+* Inversiones.
+* Recomendaciones generadas por IA.
+* Notificaciones.
+* Configuración.
+* Perfil de usuario.
+* Planes premium o suscripciones.
+🎨 Requisitos de diseño
+* Estilo moderno, limpio y profesional.
+* Apariencia elegante tipo aplicación financiera actual.
+* Excelente jerarquía visual.
+* Diseño responsive para dispositivos móviles.
+* Uso adecuado de iconografía y colores.
+* Enfoque en la claridad de la información.
+⚙️ Restricciones técnicas
+No es necesario implementar:
+* Inicio de sesión.
+* Base de datos.
+* APIs.
+* Integraciones externas.
+* Backend.
+Utiliza únicamente datos simulados para construir la interfaz.
+✅ Resultado esperado
+Una única pantalla Dashboard que permite visualizar rápidamente:
+* Cuánto dinero tenía disponible el usuario.
+* Cuánto ha gastado.
+* Cuánto dinero le queda.
+* Cómo han evolucionado sus gastos durante el mes.
+* Cuáles fueron sus movimientos más recientes.
+La interfaz debe transmitir confianza, orden y facilidad de uso, como si fuera una aplicación financiera real lista para ser presentada a clientes o inversionistas.

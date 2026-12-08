@@ -1,0 +1,539 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado y preferencias del usuario autenticado.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID de Firebase Auth del usuario propietario.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Nombre visible del usuario.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "email": {
+          "type": "string",
+          "description": "Correo electrónico del usuario (PII privada).",
+          "maxLength": 160
+        },
+        "themePreference": {
+          "type": "string",
+          "description": "Preferencia visual del tema.",
+          "enum": ["dark", "light"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de creación en servidor."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de actualización en servidor."
+        }
+      },
+      "required": ["uid", "displayName", "email", "themePreference", "createdAt", "updatedAt"]
+    },
+    "MonthConfig": {
+      "title": "MonthConfig",
+      "description": "Configuración de presupuesto o ingreso mensual por mes para un usuario.",
+      "type": "object",
+      "properties": {
+        "monthId": {
+          "type": "string",
+          "description": "Identificador del mes (ej. diciembre-2026).",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID del propietario.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "monthlyBudget": {
+          "type": "number",
+          "description": "Ingreso o presupuesto base del mes en COP (puede ser 0)."
+        },
+        "configured": {
+          "type": "boolean",
+          "description": "Indica si el usuario ya configuró este mes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de creación en servidor."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de actualización en servidor."
+        }
+      },
+      "required": ["monthId", "ownerId", "monthlyBudget", "configured", "createdAt", "updatedAt"]
+    },
+    "ExpenseRecord": {
+      "title": "ExpenseRecord",
+      "description": "Registro individual de gasto en COP.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID único del gasto.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID del propietario.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "monthId": {
+          "type": "string",
+          "description": "ID del mes correspondiente.",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "day": {
+          "type": "number",
+          "description": "Día del mes (1 a 31)."
+        },
+        "isoDate": {
+          "type": "string",
+          "description": "Fecha ISO YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "dateLabel": {
+          "type": "string",
+          "description": "Etiqueta corta de fecha.",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "fullDateLabel": {
+          "type": "string",
+          "description": "Etiqueta completa de fecha.",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "category": {
+          "type": "string",
+          "description": "Categoría del gasto incluyendo categorías del hogar.",
+          "enum": [
+            "Alimentación",
+            "Mercado y despensa",
+            "Aseo y limpieza del hogar",
+            "Servicios públicos",
+            "Hogar y mantenimiento",
+            "Salud y farmacia",
+            "Educación e hijos",
+            "Mascotas",
+            "Transporte",
+            "Ropa y compras personales",
+            "Entretenimiento y ocio"
+          ],
+          "maxLength": 40
+        },
+        "description": {
+          "type": "string",
+          "description": "Descripción breve del gasto.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "amount": {
+          "type": "number",
+          "description": "Valor positivo del gasto en COP."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de creación."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de última edición."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "monthId",
+        "day",
+        "isoDate",
+        "dateLabel",
+        "fullDateLabel",
+        "category",
+        "description",
+        "amount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "IncomeRecord": {
+      "title": "IncomeRecord",
+      "description": "Registro individual de ingreso adicional en COP.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID único del ingreso.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID del propietario.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "monthId": {
+          "type": "string",
+          "description": "ID del mes correspondiente.",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "day": {
+          "type": "number",
+          "description": "Día del mes (1 a 31)."
+        },
+        "isoDate": {
+          "type": "string",
+          "description": "Fecha ISO YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "dateLabel": {
+          "type": "string",
+          "description": "Etiqueta corta de fecha.",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "fullDateLabel": {
+          "type": "string",
+          "description": "Etiqueta completa de fecha.",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "category": {
+          "type": "string",
+          "description": "Categoría del ingreso.",
+          "enum": [
+            "Salario",
+            "Trabajo independiente",
+            "Negocio",
+            "Inversiones",
+            "Regalo",
+            "Bonificación",
+            "Reembolso",
+            "Otro"
+          ],
+          "maxLength": 40
+        },
+        "description": {
+          "type": "string",
+          "description": "Descripción del ingreso.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Medio de pago.",
+          "enum": [
+            "Efectivo",
+            "Cuenta bancaria",
+            "Nequi",
+            "Daviplata",
+            "Tarjeta",
+            "Otro"
+          ],
+          "maxLength": 30
+        },
+        "notes": {
+          "type": "string",
+          "description": "Observaciones opcionales.",
+          "maxLength": 300
+        },
+        "amount": {
+          "type": "number",
+          "description": "Valor positivo del ingreso en COP."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de creación."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de actualización."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "monthId",
+        "day",
+        "isoDate",
+        "dateLabel",
+        "fullDateLabel",
+        "category",
+        "description",
+        "paymentMethod",
+        "amount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InvestmentRecord": {
+      "title": "InvestmentRecord",
+      "description": "Inversión o ahorro programado mensual del usuario.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID único de la inversión.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID del propietario.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Nombre de la inversión o meta de ahorro.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "type": {
+          "type": "string",
+          "description": "Tipo de inversión.",
+          "enum": [
+            "Ahorro programado",
+            "CDT",
+            "Fondo de inversión",
+            "Alcancía / Meta",
+            "Otro"
+          ],
+          "maxLength": 40
+        },
+        "investedAmount": {
+          "type": "number",
+          "description": "Capital inicial invertido en COP."
+        },
+        "monthlyContribution": {
+          "type": "number",
+          "description": "Aporte mensual programado en COP."
+        },
+        "expectedReturnAmount": {
+          "type": "number",
+          "description": "Valor proyectado a ganar en COP."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Fecha de inicio YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "returnDate": {
+          "type": "string",
+          "description": "Fecha de retorno YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "status": {
+          "type": "string",
+          "description": "Estado de la inversión.",
+          "enum": ["Activa", "Finalizada"],
+          "maxLength": 20
+        },
+        "notes": {
+          "type": "string",
+          "description": "Notas opcionales.",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de creación."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de actualización."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "type",
+        "investedAmount",
+        "monthlyContribution",
+        "expectedReturnAmount",
+        "startDate",
+        "returnDate",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CreditCardRecord": {
+      "title": "CreditCardRecord",
+      "description": "Tarjeta de crédito guardada con metadatos seguros (únicamente últimos 4 dígitos, nunca PAN completo ni CVV).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID único de la tarjeta.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID del propietario.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "alias": {
+          "type": "string",
+          "description": "Nombre o alias de la tarjeta.",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "bankName": {
+          "type": "string",
+          "description": "Banco o entidad emisora.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "brand": {
+          "type": "string",
+          "description": "Franquicia de la tarjeta.",
+          "enum": ["Visa", "Mastercard", "American Express", "Diners", "Otra"],
+          "maxLength": 24
+        },
+        "last4": {
+          "type": "string",
+          "description": "Únicamente los últimos 4 dígitos visibles de la tarjeta.",
+          "minLength": 4,
+          "maxLength": 4,
+          "pattern": "^[0-9]{4}$"
+        },
+        "cardholderName": {
+          "type": "string",
+          "description": "Nombre del titular impreso.",
+          "maxLength": 60
+        },
+        "expiryLabel": {
+          "type": "string",
+          "description": "Fecha de vencimiento MM/AA opcional.",
+          "maxLength": 5,
+          "pattern": "^$|^(0[1-9]|1[0-2])\\/[0-9]{2}$"
+        },
+        "creditLimit": {
+          "type": "number",
+          "description": "Cupo total de la tarjeta en COP."
+        },
+        "currentDebt": {
+          "type": "number",
+          "description": "Saldo utilizado o deuda actual en COP."
+        },
+        "cutoffDay": {
+          "type": "number",
+          "description": "Día de corte mensual (1-31)."
+        },
+        "paymentDay": {
+          "type": "number",
+          "description": "Día límite de pago mensual (1-31)."
+        },
+        "colorTheme": {
+          "type": "string",
+          "description": "Tema visual de la tarjeta en el dashboard.",
+          "enum": ["violet", "amber", "emerald", "slate", "rose"],
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de creación."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de actualización."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "alias",
+        "bankName",
+        "brand",
+        "last4",
+        "cardholderName",
+        "expiryLabel",
+        "creditLimit",
+        "currentDebt",
+        "cutoffDay",
+        "paymentDay",
+        "colorTheme",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfil privado del usuario autenticado (datos aislados por UID)."
+    },
+    "/users/{userId}/monthConfigs/{monthId}": {
+      "schema": { "$ref": "#/entities/MonthConfig" },
+      "description": "Presupuesto/ingreso base configurado por mes para el usuario."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseRecord" },
+      "description": "Gastos registrados por el usuario."
+    },
+    "/users/{userId}/incomes/{incomeId}": {
+      "schema": { "$ref": "#/entities/IncomeRecord" },
+      "description": "Ingresos adicionales registrados por el usuario."
+    },
+    "/users/{userId}/investments/{investmentId}": {
+      "schema": { "$ref": "#/entities/InvestmentRecord" },
+      "description": "Inversiones y ahorros programados del usuario."
+    },
+    "/users/{userId}/creditCards/{cardId}": {
+      "schema": { "$ref": "#/entities/CreditCardRecord" },
+      "description": "Tarjetas de crédito registradas por el usuario (solo metadatos y últimos 4 dígitos)."
+    }
+  }
+}
